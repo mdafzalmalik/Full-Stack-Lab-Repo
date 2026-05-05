@@ -103,7 +103,6 @@ app.get("/users/:id/delete", async (req, res) => {
     }
 });
 
-// delete user
 app.delete("/users/:id", async (req, res) => {
     let { id } = req.params;
     let { password: formPass } = req.body;
