@@ -12,7 +12,7 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
 
-mongoose.connect("mongodb://127.0.0.1:27017/prac_app")
+mongoose.connect("mongodb://localhost:27017/prac_app")
     .then(() => console.log("Connected to MongoDB"))
     .catch((err) => console.log("MongoDB connection error:", err));
 
