@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Users</title>
+
+    <style>
+        th {
+            border: 1px solid black;
+        }
+
+        tr {
+            border: 1px solid black;
+        }
+        td {
+           border: 1px solid black; 
+        }
+    </style>
+</head>
+
+<body>
+    <h1>All Users</h1>
+
+    <form method="get" action="http://localhost:8080/newuser">
+        <button>Add a new user</button>
+    </form>
+    <br>
+
+    <table>
+        <th>ID</th>
+        <th>User Name</th>
+        <th>Email</th>
+        <th>Edit</th>
+        <th>Delete</th>
+
+        <% for(let i=0; i < allUser.length; i++){ %>
+            <tr>
+                <td>
+                    <%= allUser[i]._id %>
+                </td>
+                <td>
+                    <%= allUser[i].username %>
+                </td>
+                <td>
+                    <%= allUser[i].email %>
+                </td>
+                <td>
+                    <form method="get" action="/users/<%= allUser[i]._id %>/edit">
+                        <button>Edit User</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="get" action="/users/<%= allUser[i]._id %>/delete">
+                        <button>Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <% } %>
+    </table>
+</body>
+
+</html>
