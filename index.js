@@ -59,15 +59,10 @@ app.get("/users/:id/edit", async (req, res) => {
 
 app.patch("/users/:id", async (req, res) => {
     let { id } = req.params;
-    let { username: newUsername, password: formPass } = req.body;
+    let { username: newUsername } = req.body;
     try {
-        const user = await User.findById(id);
-        if (formPass != user.password) {
-            return res.send("Incorrect Password");
-        } else {
-            await User.findByIdAndUpdate(id, { username: newUsername });
-            res.redirect("/users");
-        }
+        await User.findByIdAndUpdate(id, { username: newUsername });
+        res.redirect("/users");
     } catch (err) {
         console.log(err);
         res.send("Some error in DB");
@@ -92,33 +87,6 @@ app.put("/newuser", async (req, res) => {
     }
 });
 
-app.get("/users/:id/delete", async (req, res) => {
-    let { id } = req.params;
-    try {
-        const user = await User.findById(id);
-        res.render("delete.ejs", { user });
-    } catch (err) {
-        console.log(err);
-        res.send("Some error in DB");
-    }
-});
-
-app.delete("/users/:id", async (req, res) => {
-    let { id } = req.params;
-    let { password: formPass } = req.body;
-    try {
-        const user = await User.findById(id);
-        if (formPass != user.password) {
-            return res.send("Incorrect Password");
-        } else {
-            await User.findByIdAndDelete(id);
-            res.redirect("/users");
-        }
-    } catch (err) {
-        console.log(err);
-        res.send("Some error in DB");
-    }
-});
 
 app.listen(8080, () => {
     console.log("server is running at port 8080");

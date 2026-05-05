@@ -33,7 +33,6 @@
         <th>User Name</th>
         <th>Email</th>
         <th>Edit</th>
-        <th>Delete</th>
 
         <% for(let i=0; i < allUser.length; i++){ %>
             <tr>
@@ -49,11 +48,6 @@
                 <td>
                     <form method="get" action="/users/<%= allUser[i]._id %>/edit">
                         <button>Edit User</button>
-                    </form>
-                </td>
-                <td>
-                    <form method="get" action="/users/<%= allUser[i]._id %>/delete">
-                        <button>Delete</button>
                     </form>
                 </td>
             </tr>
